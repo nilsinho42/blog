@@ -1,0 +1,264 @@
+# Data Engineering Interview Questions
+## Airflow and Scheduling
+1.  **What’s the difference between Airflow and dbt Cloud scheduling?**
+Airflow and dbt Cloud both offer scheduling, but they serve different purposes. 
+    
+Yes dbt Cloud offers scheduling, but it is a simple scheduling specifically for dbt projects, enabling the engineer to schedule dbt runs (to transform data data), but that is it. If you need to schedule anything that it is not dbt related, dbt Cloud can’t do that. 
+    
+Airflow, is a more powerful orchestrator, it is open-source and allows the user to manage complex data pipelines across a wide range of tools, such as dbt, snowflake, bigquery, redshift, spark, python scripts, cloud services, and even email and file transfers.
+    
+Another issue with dbt scheduling is that it is only available with dbt Cloud, which is the paid version of dbt. Using dbt Core, which is the open-source version, there is no schedule available, meaning that depending on cost requirements, using dbt Cloud for scheduling may also not be an option.
+    
+2. **How would you schedule a pipeline where Fivetran loads data, then dbt transforms it, and finally Amplitude is updated?**
+To schedule a pipeline where Fivetran loads data, dbt transforms it, and Amplitude is updated, you need an orchestrator like Airflow. Airflow lets you define a workflow with dependencies, so each step runs in order. First, you trigger Fivetran’s sync using their API or Airflow’s Fivetran operator. Once the data is loaded, Airflow runs your dbt transformation using the dbt operator. After dbt finishes, Airflow triggers a script or API call to update Amplitude.
+    
+**Example:**
+    
+In Airflow, you’d create a DAG with three tasks:
+    
+1. `fivetran_sync` (loads data)
+2. `dbt_run` (transforms data)
+3. `amplitude_update` (pushes results to Amplitude)Each task waits for the previous one to finish, ensuring your pipeline runs smoothly and in the right order
+
+3. **What’s the difference between a DAG, a Task, and an Operator in Airflow?**
+    
+In Airflow, a **DAG** (Directed Acyclic Graph) is a collection of tasks with defined dependencies and execution order. A **Task** is a single unit of work within a DAG, like running a script or moving data. An **Operator** is the template or class that defines what a task actually does, such as running Python code, executing a SQL query, or triggering an API.
+    
+**Example:**
+Suppose you have a DAG for a daily ETL pipeline. It has three tasks: extract data, transform data, and load data. Each task uses an operator - like `PythonOperator` for extraction, `BashOperator` for transformation, and `SnowflakeOperator` for loading. The DAG organizes these tasks and their dependencies, while operators define the logic each task runs.
+
+4. **How would you monitor and alert on failures in an Airflow pipeline?**
+
+5. **How would you handle retries and failures in Airflow?**
+
+6. **How would you manage dependencies between tasks in Airflow?**
+
+7. **How would you optimize the performance of an Airflow pipeline?**
+
+8. **How would you set up Airflow in a production environment?**
+
+9. **How would you handle version control and collaboration in Airflow?**
+
+10. **How would you handle secrets and sensitive information in Airflow?**
+
+11. **How do you make Airflow jobs idempotent?**
+To make Airflow jobs idempotent, you design your tasks so that running them multiple times produces the same result and doesn’t cause errors or duplicate data. *This is important because Airflow may retry tasks if they fail.* You can achieve idempotency by **using upsert operations in your database**, checking if data already exists before inserting, or deleting and recreating data as part of the task.
+
+**Example:**
+Suppose you have a task that loads data into a table. Instead of just inserting new rows, use a `SQL MERGE` statement or delete the target table and reload it. This way, if Airflow retries the task, it won’t create duplicates or inconsistent results. Idempotency ensures your pipeline is reliable and safe to rerun.
+
+**Recomendations**
+- Use upserts or merges: Instead of blindly inserting data, use `SQL MERGE` or `INSERT ... ON CONFLICT` to update existing records or insert new ones.
+- Delete and reload: For batch jobs, delete the target data before loading new data, so reruns don’t create duplicates.
+- Check for existing data: Before processing, check if the data for that run already exists and skip or update as needed.
+- Use unique keys: Ensure your data has unique identifiers so repeated inserts don’t create duplicates.
+- External state tracking: Store a run log or checkpoint so your task knows what’s already been processed.
+
+
+## Kafka
+1. **Explain Kafka in simple terms — producer, broker, consumer.**
+Kafka is a distributed system for moving data between applications in real time. Think of it like a messaging queue, but built for high volume and reliability.
+
+- Producer: This is any app or service that sends data to Kafka. For example, a web server might send user activity logs.
+- Broker: Kafka brokers are servers that receive, store, and manage the data. They organize messages into topics, making it easy to scale and distribute.
+- Consumer: This is any app or service that reads data from Kafka. For example, a data pipeline might consume those logs for analytics.
+
+**Example:**
+In an e-commerce site, the checkout service (producer) sends order events to Kafka, brokers store those events in an “orders” topic, and the analytics service (consumer) reads from the “orders” topic to update dashboards in real time.
+
+Kafka helps decouple systems, making data flow reliable and scalable.
+
+2. **What’s the difference between Kafka and a message queue like RabbitMQ?**
+Kafka and RabbitMQ are both messaging systems, but they’re designed for different use cases. 
+
+Kafka is built for high-throughput, distributed event streaming, making it ideal for processing large volumes of real-time data. It stores messages on disk, allowing consumers to read at their own pace and replay messages if needed.
+
+RabbitMQ is a traditional message queue focused on reliable delivery and complex routing, but messages are typically deleted once consumed.
+
+Example:
+If you need to stream millions of user events for analytics and want consumers to replay data, use Kafka. If you need to reliably deliver tasks between microservices, with features like message acknowledgments and routing, RabbitMQ is a better fit.
+
+3. **How would you handle exactly-once processing in Kafka pipelines?**
+
+
+# Data Engineering Interview Preparation
+## Common Interview Questions
+- What is the difference between a database and a data warehouse?
+- What is the difference between ETL and ELT?
+- What is the difference between a star schema and a snowflake schema?
+- What is the difference between batch processing and stream processing?
+- What is the difference between SQL and NoSQL databases?
+- What is the difference between a data lake and a data warehouse?
+- What is the difference between a data engineer and a data scientist?
+- What is the difference between a data pipeline and a data workflow?
+- What is the difference between a data mart and a data warehouse?
+- What is the difference between a data catalog and a data dictionary?
+
+## How to prepare for interviews
+- 1 hour every day on Data Structures and Algorithms (theory)
+- 2 hours every day on LeetCode or HackerRank coding problems (practice).
+    - https://www.techinterviewhandbook.org/coding-interview-study-plan/
+- 3 hours every day on Data Engineering fundamentals and stack (theory and practice).
+- 1 hour every day on System Design interviews (theory and practice).
+- 1 hour every day searching and applying to jobs.
+
+- Use flashcards to memorize the answers;
+- Use spaced repetition to review the flashcards;
+- Read blogs and articles about data engineering fundamentals;
+- https://www.designgurus.io/course/grokking-the-coding-interview?aff=kJSIoU
+- https://algo.monster/problems/stats
+- https://www.amazon.com/Cracking-Coding-Interview-Programming-Questions/dp/0984782850
+- https://bytebytego.com/pricing
+- https://www.designgurus.io/course/grokking-the-advanced-system-design-interview?aff=kJSIoU
+- https://www.designgurus.io/bundle/buy-both-system-design-courses?aff=kJSIoU
+
+## Nail your introduction
+- First impression matters! Prepare a 2 minute introduction about yourself.
+- Sound confident and enthusiastic.
+- Try to add something related to the company or role you are applying for.
+
+## During the interview
+- Ask. Questions. Always. 
+- Communicate. Clearly.
+- Think. Out loud.
+- Clarify. Requirements.
+- Break. Down. Problems.
+- Explain. Your. Thought. Process.
+Ok. Now, let's get deeper into how.
+- Paraphrase the question to confirm your understanding. For example, "So, you want me to write a function that takes an array of integers and returns the sum of all even numbers?"
+- Ask about edge cases and constraints. For example, "What should I do if the array is empty? Can I assume the input is always valid?"
+- Ask about the expected time and space complexity. For example, "What is the optimal time complexity for this problem? Is there a trade-off between time and space? If so, which one should I prioritize? Does it matter?"
+    -  Two Sum example, has two common solutions:
+        1. Using nested loops, O(n^2) for time complexity and O(1) for space complexity.
+        2. Using a hash table, O(n) for time complexity and O(n) for space complexity.
+        Discuss both solutions, the tradeoffs and conclude on which solution is better.
+- Walk through a simplified example. For example, "Let's say the input array is [1, 2, 3, 4]. The even numbers are 2 and 4, so the sum is 6."
+- Other clarifying questions:
+    - how big and what is the range of the input?
+    - can the input be null or empty?
+    - can the input contain duplicates?
+    - can I use built-in functions or libraries?
+    - are there negative numbers?
+    - is the input sorted or unsorted?
+- During the coding, explain what you are trying to achieve. For example: "Now, I will iterate through the array and check if each number is even. If it is, I will add it to a running total."
+- Use good variable names. For example, instead of using "x" or "y", use "evenSum" or "currentNumber".
+- After your code is ready, add some test cases. For example, "I will test my function with the input [1, 2, 3, 4] and expect the output to be 6. I will also test it with an empty array and expect the output to be 0."
+- Leave some time to ask questions about the company, team, role, culture, etc.
+- After the interview, send a thank you email to the interviewer(s).
+
+## Techniques to solve coding problems
+- Draw the problem: use a whiteboard or paper to visualize the problem and the solution, try to visualize the internal states at each step - [Recommended for trees, graphs, matrices and linked lists problems].
+- Mentalize how would you solve the problem if you had to do it manually, step by step.
+- Break down the problem into smaller subproblems.
+- Apply common data structures:
+    - Hash Maps - make lookups faster, store key-value pairs, count frequencies, group items, etc - the most useful data structure.
+    - Graphs - represent relationships, connections, networks, etc.
+    - Stack and Queue - manage order of processing, LIFO and FIFO, etc.
+    - Linked List - dynamic size, efficient insertions and deletions, etc.
+    - Heap - when it involves scheduling or ordering, max k, min k, etc.
+    - Tree/Trie - hierarchical data, prefix matching, etc.
+- Apply common algorithms:
+    - Sorting - bubble sort, selection sort, insertion sort, merge sort, quick sort, etc.
+    - Searching - linear search, binary search, depth-first search (DFS), breadth-first search (BFS), etc.
+    - Sliding Window - optimize problems involving subarrays or substrings, etc.
+    - Two Pointers - solve problems involving pairs or triplets, etc.
+    - Union Find - manage disjoint sets, connected components, etc.
+    - BFS and DFS - traverse or search tree or graph data structures, etc.
+    - Traverse from the backwards - useful for problems involving arrays or strings, etc.
+    - Topological Sort - order tasks with dependencies, etc.
+    - Recursion and Backtracking - solve problems by breaking them down into smaller instances of the same problem.
+    - Dynamic Programming - optimize problems by storing intermediate results and avoiding redundant calculations.
+    - Greedy Algorithms - make locally optimal choices at each step to find a global optimum.
+
+## System Design Interviews
+Some key topics to study are:
+- back end architecture
+- database schema design
+- data replication
+- fault tolerance
+- message queues
+- consistency models
+- HTTPs and REST APIs
+- Object-oriented design: classes, objects, inheritance, polymorphism, encapsulation, abstraction
+- Design patterns: singleton, factory, observer, decorator, strategy, adapter, facade, proxy
+
+Some common system design interview questions are:
+- Design a URL shortening service like Bitly.
+- Design a social media platform like Twitter.
+- Design a video watching service like YouTube.
+- Deisgn a chat application like WhatsApp.
+- Design a file sharing service like Dropbox.
+- Design a ride sharing service like Uber.
+- Design a photo sharing service like Instagram.
+- Design an e-commerce platform like Amazon.
+- Design a jobs portal like LinkedIn.
+- Design a web crawler like Google.
+
+## Behavioral Interviews
+- Use the STAR method to answer behavioral questions:
+    - Situation: describe the context and background of the situation.
+    - Task: explain the specific task or challenge you faced.
+    - Action: describe the actions you took to address the task or challenge.
+    - Result: share the outcome and impact of your actions.
+- Prepare examples of your past experiences that demonstrate your skills and qualities.
+- Practice answering common behavioral questions:
+    - What project are you most proud of and why?
+    - Tell me about a recent day working that was really great or fun.
+    - Tell me about a time when you wanted to change something that was outside of your regular scope of work. How did you go about it?
+    - Tell me about a time you had to make a fast decision and live with the results.
+    - How do you decide what to work on next?
+    - Tell me about a project or task that was ambiguous or underspecified. How did you handle it?
+    - Tell me about a time when you needed to overcome external obstacles to complete a task or project.
+    - Tell about a time a project took longer than expected. What happened, and what did you do?
+    - Tell me about a person or team who you found the most challenging to work with. How did you handle it?
+    - Tell me about a time you disagreed with a team member. How did you resolve it?
+    - Tell me about a situation where two teams could not agree on a path forward. How did you handle it?
+    - Describe a situation where you made a mistake and what you learned from it.
+    - Tell me about some constructive feedback you have received from a manager or peer. How did you respond to the feedback?
+    - Tell me about a skill set that you observed in a peer or mentor that you want to develop in the next six months.
+    - Why do you want to work here?
+    - Why do you want to leave your current company?
+    - What are you looking for in your next role?
+    - What project are you currently working on?
+    - What is the most challenging aspect of your current project?
+    - What was the most difficult bug you fixed in the past 6 months?
+    - Name a difficult challenge you faced while working on a project. How did you overcome it?
+    - What frustrates you?
+    - Imagine it is your first day here, what do you want to work on? What features would you improve?
+    - What does your best day of work look like?
+    - Tell me about a time you met a tight deadline.
+    - What aspects of your work are most often criticized?
+    - How you handle criticism?
+    - What words would your colleagues use to describe you?
+    - What would you hope to achieve in the first 6 months here?
+    - Tell me why you are a good fit for the position.
+
+- Show confidence and enthusiasm!
+
+## Self Introduction
+Think about it as: "Tell me about your journey into tech. How did you get interested in coding, and why was *this job* a good fit for you? How is that applicable to our role or company goals?" 
+- Do not spend too much time on personal details that are not relevant to the job.
+- Make it as an elevator pitch, 1-2 minutes max: short, direct and engaging.
+- Start with basic background: who you are, who you work for, what you do. 
+- Continue with your experience: past companies, noteworthy projects, key skills. 
+    - It should look alike what is in your resume, but more conversational.
+- Include numbers and results: "I improved X by Y%," "I led a team of Z," "I managed $X budget," etc.
+- Make it clear why would the company want to hire you: how your skills and experience align with the job requirements and company goals, What unique value you can bring to the team.
+
+## End of the interview questions
+Asking questions at the end of the interview is crucial. It shows your interest in the role and company, helps you gather important information, and allows you to assess if the job is a good fit for you. Here are some good questions to ask:
+- What are the engineering challenges that the company/team is facing?
+- What has been the worst technical blunder that has happened in the recent past? How did you guys deal with it? What changes were implemented afterwards to make sure it didn't happen again?
+- What is the most costly technical decision made early on that the company is living with now?
+- What is the most fulfilling/exciting/technically complex project that you've worked on here so far?
+- I do/don't have experience in domain X. How important is this for me to be able to succeed?
+- What qualities do you look out for when hiring for this role?
+- What would be the most important problem you would want me to solve if I joined your team?
+- What is the most frustrating part about working here?
+- What is unique about working at this company that you have not experienced elsewhere?
+- What is something you wish were different about your job?
+- How do you train/ramp up engineers who are new to the team?
+- What does success look like for your team/project?
+- What are the strengths and weaknesses of the current team? What is being done to improve upon the weaknesses?
+- Can you tell me about a time you resolved an interpersonal conflict?
+- How does the company decide on what to work on next?
