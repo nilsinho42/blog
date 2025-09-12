@@ -83,7 +83,12 @@ If you need to stream millions of user events for analytics and want consumers t
 
 # Data Engineering Interview Preparation
 ## Common Interview Questions
+- What is data engineering?
+- What are the main responsibilities of a data engineer?
+- What is the difference between a relational database and a noSQL database?
+- What is the difference between OLTP and OLAP?
 - What is the difference between a database and a data warehouse?
+- What is the difference between a data warehouse and a data lake?
 - What is the difference between ETL and ELT?
 - What is the difference between a star schema and a snowflake schema?
 - What is the difference between batch processing and stream processing?
@@ -93,6 +98,9 @@ If you need to stream millions of user events for analytics and want consumers t
 - What is the difference between a data pipeline and a data workflow?
 - What is the difference between a data mart and a data warehouse?
 - What is the difference between a data catalog and a data dictionary?
+- What is the different of fact and dim tables?
+- What is normalization and denormalization?
+- What are data marts and how are they used in data warehousing?
 
 ## How to prepare for interviews
 - 1 hour every day on Data Structures and Algorithms (theory)
@@ -111,6 +119,42 @@ If you need to stream millions of user events for analytics and want consumers t
 - https://bytebytego.com/pricing
 - https://www.designgurus.io/course/grokking-the-advanced-system-design-interview?aff=kJSIoU
 - https://www.designgurus.io/bundle/buy-both-system-design-courses?aff=kJSIoU
+- https://www.techinterviewhandbook.org/algorithms/study-cheatsheet/
+
+### Questions on coding interviews
+**Arrays**
+- What is an array? 
+- What is the time complexity of access for an array? O(1)
+- What is the time complexity of search for an array? O(n)
+- What is the time complexity of insertion for an array? O(n)
+- What is the time complexity of deletion for an array? O(n)
+- What is the difference of time complexity for a sorted array? Search O(log n)
+- What is the time complexity to sort an array? O(n log n)
+- What is the time complexity to create a hash map from an array? O(n)
+- What is the benefit of creating a hash map from an array? Faster search O(1)
+- When should you opt for creating a hash map from an array? When you need to do multiple searches on the same array, this trade off space for time, note that since creating the hash map takes O(n), it is usually recommended when you have at least 2 searches to do, enabling to reduce the time complexity from O(n^2) or O(n log n) to O(n), for example!
+- How to create a hash map from an array? Iterate through the array and add each element to the hash map, using the element as the key and the index as the value.
+    ´´´python
+    # input: nums = [2,7,11,15]
+    hashmap = {}
+    for i in range(len(nums)):
+        hashmap[nums[i]] = i
+    # or using dictionary comprehension
+    hashmap = {num: i for i, num in enumerate(nums)}
+
+    # output: {2:0, 7:1, 11:2, 15:3}
+    ´´´
+- When to use an array?
+- What is the sliding window technique?
+- When the sliding window technique should be used?
+- What is the two pointers technique?
+- When the two pointers technique should be used?
+- What is the trasverse from the backwards technique?
+- When the trasverse from the backwards technique should be used?
+- How can an array be used as a hash table? Why and when?
+- Arrays may or may not contain duplicate values. Ask the interviewer if duplicates are allowed. Think, how would it impact your solution?
+- How you can handle: empty arrays, null arrays, single element arrays, repeated elements arrays, duplicated elements arrays? (corner cases) 
+** 
 
 ## Nail your introduction
 - First impression matters! Prepare a 2 minute introduction about yourself.
