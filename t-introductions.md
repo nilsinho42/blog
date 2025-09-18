@@ -1,0 +1,15 @@
+## Nilson Peres - Support Engineer
+I am Nilson, I am a Senior Support Engineer at T-Mobile with over 10 years of experience in IT. I hold a master's degree in data and I also have experience managing teams and projects. I am proficient in Python, SQL, and cloud platforms such as Azure, AWS, and Google Cloud Platform. I have experience working with bridges, war-rooms, and also handling critical incidents. I am the main engineer for Tier-2 (technical) and Tier-3 (expert) requests and I am specialized in automating support operations. I love to learn new technologies and I am always looking for ways to improve my skills.
+I am looking for a new challenge in my career because I feel that I have reached a plateau in my current role and I am eager to take on new responsibilities and opportunities for growth. For example, in the project I am currently working on, I support small scale applications, but I am looking for a role that allows me to work on larger scale applications, as these tend to be more complex and tend to use more advanced technologies. This would allow me to develop my skills further. I am also looking for a role that allows me to grow in my careers, to take on more responsabilities and where my efforts are recognized and rewarded. 
+I believe that this opportunity at XXX is a great fit because it aligns with my skills and experience, and it also offers the potential for my career growth and my personal development.
+
+## Nilson Peres - Data Engineer
+I am Nilson, I am a Data Engineer at T-Mobile with over 10 years of experience in IT and a master's degree in data. I was the lead data engineer in a project that involved migrating a data platform from MariaDB and AzureDB to Snowflake, a project that included +2000 tables, hundreds of procedures and over 30 python services. I was also the lead data engineer for maintaining and improving this pipeline after the migration.
+
+I am proficient in Python, SQL and Snowflake and I have also worked with cloud platforms such as Azure, AWS, and Google Cloud Platform both professionally and with my master's degree project. My tasks include designing, building and maintaining data pipelines, as well as ensuring data quality and integrity. I have advocated for better practices of data engineering within my team such as version control, code reviews and testing using dbt.
+
+I believe what differentiates me from other candidates is that I also have experience managing projects and teams and dealing with customers directly, which has helped me develop my leadership skills and my ability to communicate effectively with both technical and non-technical stakeholders. 
+
+I am a proactive problem solver and I am always looking for ways to improve processes and increase efficiency. I am looking for a new opportunity that allows me to grow in my career and take on more responsabilities. I believe I have reached a plateau in my current role and I am eager to take on new challenges that will allow me to develop my skills further. 
+
+For such reasons, I believe I am a great fit for BitComplete.
